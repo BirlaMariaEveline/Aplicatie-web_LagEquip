@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezervări</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Lista rezervărilor</h1>
+        <p>Rezervările trimise de studenți</p>
+    </header>
+
+    <nav>
+        <a href="/">Acasă</a>
+        <a href="/catalog/">Catalog</a>
+        <a href="/rezervari/">Rezervări</a>
+        <a href="/regulament/">Regulament</a>
+        <a href="/admin/">Admin</a>
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        {% for rezervare in rezervari %}
+            <div class="card">
+                <h2>{{ rezervare.echipament.nume }}</h2>
+
+                <p><strong>Student:</strong> {{ rezervare.student_nume }}</p>
+                <p><strong>Email:</strong> {{ rezervare.student_email }}</p>
+                <p><strong>Cantitate rezervată:</strong> {{ rezervare.cantitate_rezervata }}</p>
+                <p><strong>Data preluare:</strong> {{ rezervare.data_preluare }}</p>
+                <p><strong>Data returnare:</strong> {{ rezervare.data_returnare }}</p>
+                <p><strong>Status:</strong> {{ rezervare.get_status_display }}</p>
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>Nu există rezervări.</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

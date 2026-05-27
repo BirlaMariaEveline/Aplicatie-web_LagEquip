@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Regulament și GDPR</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Regulament și GDPR</h1>
+        <p>Informații despre utilizarea platformei LabEquip</p>
+    </header>
+
+    <nav>
+        <a href="/">Acasă</a>
+        <a href="/catalog/">Catalog</a>
+        <a href="/rezervari/">Rezervări</a>
+        <a href="/regulament/">Regulament</a>
+        <a href="/admin/">Admin</a>
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Regulament de utilizare</h2>
+            <p>
+                Platforma LabEquip permite studenților să consulte catalogul de echipamente
+                de laborator și să trimită cereri de rezervare pentru o perioadă determinată.
+            </p>
+
+            <p>
+                Studentul are responsabilitatea de a prelua echipamentul la data stabilită,
+                de a-l utiliza corespunzător și de a-l returna în aceeași stare.
+            </p>
+
+            <p>
+                În cazul pierderii sau deteriorării unui echipament, administratorul poate
+                marca rezervarea cu statusul „Problemă” și poate completa descrierea problemei.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Protecția datelor personale</h2>
+            <p>
+                Aplicația colectează date precum numele studentului, adresa de email,
+                echipamentul rezervat, cantitatea rezervată și perioada de împrumut.
+            </p>
+
+            <p>
+                Aceste date sunt folosite doar pentru gestionarea rezervărilor și a
+                împrumuturilor de echipamente de laborator.
+            </p>
+
+            <p>
+                Accesul la panoul de administrare este permis doar utilizatorilor autorizați.
+                Parolele utilizatorilor sunt gestionate prin sistemul de autentificare Django,
+                care le stochează în formă securizată.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

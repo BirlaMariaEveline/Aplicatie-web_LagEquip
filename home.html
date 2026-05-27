@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>LabEquip</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>LabEquip</h1>
+        <p>Platformă web pentru rezervarea echipamentelor de laborator</p>
+    </header>
+
+    <nav>
+        <a href="/">Acasă</a>
+        <a href="/catalog/">Catalog</a>
+        <a href="/rezervari/">Rezervări</a>
+        <a href="/regulament/">Regulament</a>
+        <a href="/admin/">Admin</a>
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Bine ai venit!</h2>
+            <p>
+                LabEquip ajută studenții să verifice disponibilitatea echipamentelor
+                de laborator și să le rezerve rapid pentru proiecte.
+            </p>
+            <a class="btn" href="/catalog/">Vezi catalogul</a>
+        </div>
+    </div>
+</body>
+</html>

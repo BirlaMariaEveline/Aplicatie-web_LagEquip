@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog echipamente</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Catalog echipamente</h1>
+        <p>Alege echipamentul pe care vrei să îl rezervi</p>
+    </header>
+
+    <nav>
+        <a href="/">Acasă</a>
+        <a href="/catalog/">Catalog</a>
+        <a href="/rezervari/">Rezervări</a>
+        <a href="/regulament/">Regulament</a>
+        <a href="/admin/">Admin</a>
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Caută echipamente</h2>
+
+            <form method="get">
+                <label>Caută după nume:</label><br>
+                <input type="text" name="cautare" value="{{ cautare|default:'' }}"><br><br>
+
+                <label>Filtrează după categorie:</label><br>
+                <input type="text" name="categorie" value="{{ categorie|default:'' }}"><br><br>
+
+                <button class="btn" type="submit">Caută</button>
+                <a class="btn" href="/catalog/">Resetează</a>
+            </form>
+        </div>
+
+        {% for echipament in echipamente %}
+            <div class="card">
+                <h2>{{ echipament.nume }}</h2>
+                <p><strong>Categorie:</strong> {{ echipament.categorie }}</p>
+                <p><strong>Descriere:</strong> {{ echipament.descriere }}</p>
+                <p><strong>Cantitate disponibilă:</strong> {{ echipament.cantitate }}</p>
+
+                {% if echipament.cantitate > 0 %}
+                    <a class="btn" href="/rezerva/{{ echipament.id }}/">Rezervă</a>
+                {% else %}
+                    <p><strong>Indisponibil momentan</strong></p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>Niciun rezultat găsit.</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
